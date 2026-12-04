@@ -1,0 +1,765 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faber — Mobile App Design</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'figma-blue': '#0D99FF',
+        'topbar': '#1E1E1E',
+        'on-topbar': '#FFFFFF',
+        'panel': '#F5F5F5',
+        'on-panel': '#1E1E1E',
+        'canvas': '#FFFFFF',
+        'on-canvas': '#1E1E1E',
+        'border-subtle': '#E5E5E5',
+        'sync-green': '#14AE5C',
+        'shape-blue': '#0D99FF',
+        'shape-purple': '#9747FF',
+        'shape-pink': '#FF61A6',
+        'shape-orange': '#FF8A00',
+        'shape-green': '#14AE5C',
+        'sticky-yellow': '#FFF4B8',
+        'sticky-pink': '#FFD6E7',
+        'sticky-blue': '#D6EEFF',
+        'light-primary': '#0061A5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D2E4FF',
+        'light-on-primary-container': '#001C37',
+        'light-secondary': '#3F6087',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAF1FF',
+        'light-on-secondary-container': '#171C22',
+        'light-tertiary': '#934B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1E1E1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F5F5F5',
+        'light-surface-container': '#EFEFEF',
+        'light-surface-container-high': '#E5E5E5',
+        'light-on-surface': '#1E1E1E',
+        'light-on-surface-variant': '#5A5F66',
+        'light-outline': '#707884',
+        'light-outline-variant': '#E5E5E5',
+        'dark-primary': '#9FCAFF',
+        'dark-on-primary': '#003259',
+        'dark-primary-container': '#00497E',
+        'dark-on-primary-container': '#D2E4FF',
+        'dark-secondary': '#A7C9F5',
+        'dark-on-secondary': '#073256',
+        'dark-secondary-container': '#284B71',
+        'dark-on-secondary-container': '#D2E4FF',
+        'dark-tertiary': '#FFB783',
+        'dark-on-tertiary': '#4F2500',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#1E1E1E',
+        'dark-on-background': '#F5F5F5',
+        'dark-surface': '#1E1E1E',
+        'dark-surface-container-low': '#2C2C2C',
+        'dark-surface-container': '#383838',
+        'dark-surface-container-high': '#444444',
+        'dark-on-surface': '#F5F5F5',
+        'dark-on-surface-variant': '#B3B3B3',
+        'dark-outline': '#89919E',
+        'dark-outline-variant': '#383838',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '-0.05px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .canvas-dot-grid {
+      background-image: radial-gradient(#D5D8DE 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .editor-shadow {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .phone-frame-shadow {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+    .sticky-shadow {
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body antialiased selection:bg-figma-blue selection:text-on-topbar">
+  <div class="min-h-[1024px] flex flex-col bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Dark Slim Top Bar (#1E1E1E) -->
+    <header class="h-12 bg-topbar text-on-topbar px-gutter-md flex items-center justify-between border-b border-dark-outline-variant shrink-0 z-30">
+      <!-- Left: Brand + Board Name -->
+      <div class="flex items-center gap-gutter-md">
+        <a href="../home-browser/HomeBrowser.html" class="flex items-center gap-gutter-sm hover:opacity-90 transition-opacity duration-state-change">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="9" height="9" rx="2" fill="#0D99FF"></rect>
+            <rect x="13" y="2" width="9" height="9" rx="4.5" fill="#9747FF"></rect>
+            <rect x="2" y="13" width="9" height="9" rx="4.5" fill="#14AE5C"></rect>
+            <rect x="13" y="13" width="9" height="9" rx="2" fill="#FF8A00"></rect>
+          </svg>
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-topbar tracking-tight">Faber</span>
+        </a>
+        <span class="text-dark-on-surface-variant">/</span>
+        <div class="flex items-center gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-topbar">Mobile App Design</span>
+          <span class="material-symbols-outlined text-[15px] text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+        </div>
+      </div>
+
+      <!-- Middle: Presence Avatars + Sync Pill + Telemetry -->
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center -space-x-1.5" aria-label="Active collaborators">
+          <span title="Hari" class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center ring-2 ring-topbar">H</span>
+          <span title="Roopa" class="w-6 h-6 rounded-full bg-shape-purple text-on-topbar font-label text-label-sm flex items-center justify-center ring-2 ring-topbar">R</span>
+          <span title="Charishma" class="w-6 h-6 rounded-full bg-shape-pink text-on-canvas font-label text-label-sm flex items-center justify-center ring-2 ring-topbar">C</span>
+        </div>
+
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-dark-surface-container border border-dark-outline-variant">
+          <span class="w-1.5 h-1.5 rounded-full bg-sync-green"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-topbar">Synced ✓</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm text-dark-on-surface-variant tabular-nums">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">60 FPS</span>
+          <span>·</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">24 objects</span>
+        </div>
+      </div>
+
+      <!-- Right: Export PNG, Offline/Online Toggle, Review Design -->
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded-sm bg-dark-surface-container text-on-topbar border border-dark-outline-variant font-label text-label-sm hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">download</span>
+          <span data-design-text-token="label-sm">Export PNG</span>
+        </button>
+
+        <div class="inline-flex items-center rounded-sm bg-dark-surface-container p-0.5 border border-dark-outline-variant" role="group" aria-label="Connection mode">
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-1 rounded-sm bg-dark-surface-container-high text-on-topbar font-label text-label-sm">Offline</span>
+          <a href="../design-review/DesignReview.html" data-design-text-token="label-sm" class="px-gutter-sm py-1 rounded-sm text-dark-on-surface-variant hover:text-on-topbar font-label text-label-sm">Online</a>
+        </div>
+
+        <a href="../design-review/DesignReview.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-sm">Review design</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Workspace: Left Layers | Center Canvas | Right Properties + Activity -->
+    <div class="flex-1 grid grid-cols-[224px_1fr_252px] min-h-[calc(1024px-48px)]" data-stitch-vh="min-h-[calc(1024px-48px)]===min-h-[calc(100vh-48px)]">
+
+      <!-- Left Panel: Layers -->
+      <aside class="bg-panel border-r border-border-subtle flex flex-col select-none">
+        <div class="px-gutter-md py-gutter-sm border-b border-border-subtle flex items-center justify-between">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-panel">Layers</span>
+          <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">search</span>
+        </div>
+
+        <div class="p-gutter-sm flex flex-col gap-0.5 overflow-y-auto">
+          <!-- Frame: Home -->
+          <div class="flex items-center justify-between px-gutter-sm py-1 rounded-sm hover:bg-light-surface-container-high text-on-panel">
+            <div class="flex items-center gap-gutter-xs min-w-0">
+              <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+              <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">tag</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md truncate">Home</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">visibility</span>
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">lock_open</span>
+            </div>
+          </div>
+          <!-- Nested under Home -->
+          <div class="pl-5 flex flex-col gap-0.5">
+            <div class="flex items-center justify-between px-gutter-sm py-1 rounded-sm hover:bg-light-surface-container-high text-on-panel">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="material-symbols-outlined text-[13px] text-light-on-surface-variant" aria-hidden="true">title</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Greeting</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">visibility</span>
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">lock_open</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between px-gutter-sm py-1 rounded-sm hover:bg-light-surface-container-high text-on-panel">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="material-symbols-outlined text-[13px] text-light-on-surface-variant" aria-hidden="true">rectangle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Search Bar</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">visibility</span>
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">lock_open</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between px-gutter-sm py-1 rounded-sm hover:bg-light-surface-container-high text-on-panel">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="material-symbols-outlined text-[13px] text-light-on-surface-variant" aria-hidden="true">crop_square</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Featured Cards (3)</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">visibility</span>
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">lock_open</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frame: Login -->
+          <div class="flex items-center justify-between px-gutter-sm py-1 rounded-sm hover:bg-light-surface-container-high text-on-panel mt-1">
+            <div class="flex items-center gap-gutter-xs min-w-0">
+              <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+              <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">tag</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md truncate">Login</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">visibility</span>
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">lock_open</span>
+            </div>
+          </div>
+          <!-- Nested under Login -->
+          <div class="pl-5 flex flex-col gap-0.5">
+            <div class="flex items-center justify-between px-gutter-sm py-1 rounded-sm hover:bg-light-surface-container-high text-on-panel">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="material-symbols-outlined text-[13px] text-light-on-surface-variant" aria-hidden="true">circle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Logo Circle</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">visibility</span>
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">lock_open</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between px-gutter-sm py-1 rounded-sm hover:bg-light-surface-container-high text-on-panel">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="material-symbols-outlined text-[13px] text-light-on-surface-variant" aria-hidden="true">rectangle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Email Field</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">visibility</span>
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">lock_open</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between px-gutter-sm py-1 rounded-sm hover:bg-light-surface-container-high text-on-panel">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="material-symbols-outlined text-[13px] text-light-on-surface-variant" aria-hidden="true">rectangle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Password Field</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">visibility</span>
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">lock_open</span>
+              </div>
+            </div>
+            <!-- Selected Layer in Figma Blue -->
+            <div class="flex items-center justify-between px-gutter-sm py-1 rounded-sm bg-light-primary text-light-on-primary">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="material-symbols-outlined text-[13px] text-light-on-primary" aria-hidden="true">smart_button</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md truncate">Sign In Button</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs text-light-on-primary">
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">visibility</span>
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">lock_open</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frame: Feed -->
+          <div class="flex items-center justify-between px-gutter-sm py-1 rounded-sm hover:bg-light-surface-container-high text-on-panel mt-1">
+            <div class="flex items-center gap-gutter-xs min-w-0">
+              <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+              <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">tag</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md truncate">Feed</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">visibility</span>
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">lock_open</span>
+            </div>
+          </div>
+          <div class="pl-5 flex flex-col gap-0.5">
+            <div class="flex items-center justify-between px-gutter-sm py-1 rounded-sm hover:bg-light-surface-container-high text-on-panel">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="material-symbols-outlined text-[13px] text-light-on-surface-variant" aria-hidden="true">view_agenda</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Post Cards (3)</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">visibility</span>
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">lock_open</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frame: Profile -->
+          <div class="flex items-center justify-between px-gutter-sm py-1 rounded-sm hover:bg-light-surface-container-high text-on-panel mt-1">
+            <div class="flex items-center gap-gutter-xs min-w-0">
+              <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+              <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">tag</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md truncate">Profile</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">visibility</span>
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">lock</span>
+            </div>
+          </div>
+          <div class="pl-5 flex flex-col gap-0.5">
+            <div class="flex items-center justify-between px-gutter-sm py-1 rounded-sm hover:bg-light-surface-container-high text-on-panel">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="material-symbols-outlined text-[13px] text-light-on-surface-variant" aria-hidden="true">circle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Avatar</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">visibility</span>
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">lock_open</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between px-gutter-sm py-1 rounded-sm hover:bg-light-surface-container-high text-on-panel">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="material-symbols-outlined text-[13px] text-light-on-surface-variant" aria-hidden="true">bar_chart</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Stats Row</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">visibility</span>
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">lock_open</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between px-gutter-sm py-1 rounded-sm hover:bg-light-surface-container-high text-on-panel">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="material-symbols-outlined text-[13px] text-light-on-surface-variant" aria-hidden="true">list</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Settings List</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">visibility</span>
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">lock_open</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Canvas: White with Dot Grid -->
+      <main class="relative bg-canvas canvas-dot-grid overflow-hidden flex flex-col items-center justify-center px-gutter-lg py-gutter-xl">
+
+        <!-- Sticky Notes Row (Top area of canvas) -->
+        <div class="w-full max-w-[740px] flex items-start justify-between mb-gutter-lg px-gutter-sm">
+          <!-- Yellow Sticky Note -->
+          <div class="w-36 p-gutter-sm rounded bg-sticky-yellow border border-border-subtle sticky-shadow -rotate-1">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-canvas">Keep Home search bar above the fold.</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block mt-1">— Hari</span>
+          </div>
+
+          <!-- Pink Sticky Note -->
+          <div class="w-36 p-gutter-sm rounded bg-sticky-pink border border-border-subtle sticky-shadow rotate-1">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-canvas">Test Sign In CTA contrast on mobile.</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block mt-1">— Roopa</span>
+          </div>
+
+          <!-- Blue Sticky Note -->
+          <div class="w-36 p-gutter-sm rounded bg-sticky-blue border border-border-subtle sticky-shadow -rotate-1">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-canvas">Add offline cache toggle in Profile.</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block mt-1">— Charishma</span>
+          </div>
+        </div>
+
+        <!-- Four Phone-Sized Frames in a Row -->
+        <div class="grid grid-cols-4 gap-gutter-lg items-start w-full max-w-[740px]">
+
+          <!-- Frame 1: Home -->
+          <div class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Home</span>
+            <div class="w-full bg-canvas rounded-xl border border-border-subtle phone-frame-shadow p-2.5 flex flex-col gap-2 min-h-[340px]">
+              <div class="w-10 h-1 bg-light-surface-container-high rounded-full mx-auto mb-0.5"></div>
+              <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-canvas">Good morning, Hari</p>
+              <div class="h-6 rounded-sm bg-panel border border-border-subtle px-2 flex items-center gap-1">
+                <span class="material-symbols-outlined text-[12px] text-light-on-surface-variant" aria-hidden="true">search</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Search</span>
+              </div>
+              <div class="flex flex-col gap-1.5 mt-0.5">
+                <div class="p-1.5 rounded-sm bg-panel border border-border-subtle flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-sm bg-light-primary-container shrink-0 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">wb_sunny</span>
+                  </div>
+                  <div class="min-w-0">
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-canvas truncate">Morning Focus</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">12 min guide</p>
+                  </div>
+                </div>
+                <div class="p-1.5 rounded-sm bg-panel border border-border-subtle flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-sm bg-sticky-pink shrink-0 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[14px] text-on-canvas" aria-hidden="true">palette</span>
+                  </div>
+                  <div class="min-w-0">
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-canvas truncate">UI Kit Notes</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">6 components</p>
+                  </div>
+                </div>
+                <div class="p-1.5 rounded-sm bg-panel border border-border-subtle flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-sm bg-sticky-yellow shrink-0 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[14px] text-light-tertiary" aria-hidden="true">bolt</span>
+                  </div>
+                  <div class="min-w-0">
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-canvas truncate">Sprint Tasks</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">4 remaining</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frame 2: Login (with selected Sign In Button) -->
+          <div class="flex flex-col gap-1.5">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-primary">Login</span>
+            <div class="w-full bg-canvas rounded-xl border border-border-subtle phone-frame-shadow p-2.5 flex flex-col justify-between min-h-[340px]">
+              <div class="flex flex-col gap-2">
+                <div class="w-10 h-1 bg-light-surface-container-high rounded-full mx-auto mb-1"></div>
+                <div class="w-10 h-10 rounded-full bg-light-primary mx-auto my-2 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px] text-light-on-primary" aria-hidden="true">layers</span>
+                </div>
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-canvas text-center">Welcome back</p>
+                <div class="h-7 rounded-sm bg-panel border border-border-subtle px-2 flex items-center mt-1">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">hari@faber.app</span>
+                </div>
+                <div class="h-7 rounded-sm bg-panel border border-border-subtle px-2 flex items-center">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Password</span>
+                </div>
+                <!-- Selected Sign In Button with Figma Blue Selection Box -->
+                <div class="relative mt-2 p-0.5 border border-figma-blue">
+                  <span class="w-1.5 h-1.5 bg-canvas border border-figma-blue absolute -top-1 -left-1"></span>
+                  <span class="w-1.5 h-1.5 bg-canvas border border-figma-blue absolute -top-1 -right-1"></span>
+                  <span class="w-1.5 h-1.5 bg-canvas border border-figma-blue absolute -bottom-1 -left-1"></span>
+                  <span class="w-1.5 h-1.5 bg-canvas border border-figma-blue absolute -bottom-1 -right-1"></span>
+                  <div class="h-7 rounded-sm bg-light-primary flex items-center justify-center">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">Sign In</span>
+                  </div>
+                </div>
+              </div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant text-center">Offline ready</p>
+            </div>
+          </div>
+
+          <!-- Frame 3: Feed -->
+          <div class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Feed</span>
+            <div class="w-full bg-canvas rounded-xl border border-border-subtle phone-frame-shadow p-2.5 flex flex-col gap-2 min-h-[340px]">
+              <div class="w-10 h-1 bg-light-surface-container-high rounded-full mx-auto mb-0.5"></div>
+              <div class="p-1.5 rounded-sm bg-panel border border-border-subtle flex flex-col gap-1">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-canvas">Grid System v2</span>
+                <div class="h-10 rounded-sm bg-light-primary-container"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Like · Comment</span>
+              </div>
+              <div class="p-1.5 rounded-sm bg-panel border border-border-subtle flex flex-col gap-1">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-canvas">Offline Sync</span>
+                <div class="h-10 rounded-sm bg-sticky-blue"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Like · Comment</span>
+              </div>
+              <div class="p-1.5 rounded-sm bg-panel border border-border-subtle flex flex-col gap-1">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-canvas">Token Audit</span>
+                <div class="h-10 rounded-sm bg-sticky-pink"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Like · Comment</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frame 4: Profile -->
+          <div class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Profile</span>
+            <div class="w-full bg-canvas rounded-xl border border-border-subtle phone-frame-shadow p-2.5 flex flex-col gap-2 min-h-[340px]">
+              <div class="w-10 h-1 bg-light-surface-container-high rounded-full mx-auto mb-0.5"></div>
+              <div class="flex flex-col items-center gap-1 pt-1">
+                <div class="w-10 h-10 rounded-full bg-shape-purple text-on-topbar font-label text-label-md flex items-center justify-center">HK</div>
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-canvas">Hari Krishnan</p>
+              </div>
+              <div class="grid grid-cols-3 text-center py-1.5 border-y border-border-subtle tabular-nums">
+                <div class="min-w-0">
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-canvas truncate">42</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">Posts</p>
+                </div>
+                <div class="min-w-0">
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-canvas truncate">1.2k</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">Followers</p>
+                </div>
+                <div class="min-w-0">
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-canvas truncate">318</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">Following</p>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="px-2 py-1 rounded-sm bg-panel flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-canvas">Account</span>
+                  <span class="material-symbols-outlined text-[12px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+                </div>
+                <div class="px-2 py-1 rounded-sm bg-panel flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-canvas">Notifications</span>
+                  <span class="material-symbols-outlined text-[12px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+                </div>
+                <div class="px-2 py-1 rounded-sm bg-panel flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-canvas">Offline Cache</span>
+                  <span class="material-symbols-outlined text-[12px] text-light-primary" aria-hidden="true">check_circle</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Live Multiplayer Cursors -->
+        <div class="pointer-events-none absolute top-52 left-64 flex items-start gap-1">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 2L13 6.5L7.8 8.3L6 13.5L2 2Z" fill="#0061A5" stroke="#FFFFFF" stroke-width="1.2"></path>
+          </svg>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm shadow-sm">Hari</span>
+        </div>
+
+        <div class="pointer-events-none absolute top-40 right-64 flex items-start gap-1">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 2L13 6.5L7.8 8.3L6 13.5L2 2Z" fill="#9747FF" stroke="#FFFFFF" stroke-width="1.2"></path>
+          </svg>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-sm bg-shape-purple text-on-topbar font-label text-label-sm shadow-sm">Roopa</span>
+        </div>
+
+        <div class="pointer-events-none absolute bottom-36 right-36 flex items-start gap-1">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 2L13 6.5L7.8 8.3L6 13.5L2 2Z" fill="#FF61A6" stroke="#FFFFFF" stroke-width="1.2"></path>
+          </svg>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-sm bg-shape-pink text-on-canvas font-label text-label-sm shadow-sm">Charishma</span>
+        </div>
+
+        <!-- Centered Floating Toolbar -->
+        <nav aria-label="Canvas tools" class="absolute bottom-5 left-1/2 -translate-x-1/2 bg-canvas border border-border-subtle rounded editor-shadow px-1.5 py-1 flex items-center gap-1 z-20">
+          <button type="button" title="Select" aria-label="Select" class="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_selector_tool</span>
+          </button>
+          <button type="button" title="Frame" aria-label="Frame" class="w-8 h-8 rounded-sm text-on-canvas hover:bg-panel flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tag</span>
+          </button>
+          <button type="button" title="Rectangle" aria-label="Rectangle" class="w-8 h-8 rounded-sm text-on-canvas hover:bg-panel flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">crop_square</span>
+          </button>
+          <button type="button" title="Ellipse" aria-label="Ellipse" class="w-8 h-8 rounded-sm text-on-canvas hover:bg-panel flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" title="Line" aria-label="Line" class="w-8 h-8 rounded-sm text-on-canvas hover:bg-panel flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pen_size_2</span>
+          </button>
+          <button type="button" title="Text" aria-label="Text" class="w-8 h-8 rounded-sm text-on-canvas hover:bg-panel flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">title</span>
+          </button>
+          <button type="button" title="Sticky Note" aria-label="Sticky Note" class="w-8 h-8 rounded-sm text-on-canvas hover:bg-panel flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sticky_note_2</span>
+          </button>
+          <button type="button" title="Image" aria-label="Image" class="w-8 h-8 rounded-sm text-on-canvas hover:bg-panel flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">image</span>
+          </button>
+        </nav>
+
+        <!-- Bottom-Right Minimap -->
+        <div class="absolute bottom-5 right-5 w-36 h-20 bg-canvas border border-border-subtle rounded editor-shadow p-2 flex flex-col justify-between z-20" aria-label="Board minimap">
+          <div class="relative w-full h-full bg-panel rounded-sm p-1.5 flex items-center justify-between gap-1">
+            <div class="w-5 h-9 bg-canvas border border-border-subtle rounded-sm"></div>
+            <div class="w-5 h-9 bg-canvas border border-border-subtle rounded-sm"></div>
+            <div class="w-5 h-9 bg-canvas border border-border-subtle rounded-sm"></div>
+            <div class="w-5 h-9 bg-canvas border border-border-subtle rounded-sm"></div>
+            <!-- Viewport Rectangle -->
+            <div class="absolute inset-1 border border-figma-blue rounded-sm pointer-events-none"></div>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Right Panel: Properties + Activity -->
+      <aside class="bg-panel border-l border-border-subtle flex flex-col justify-between">
+        <div>
+          <!-- Properties Header -->
+          <div class="px-gutter-md py-gutter-sm border-b border-border-subtle flex items-center justify-between">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-panel">Properties</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Sign In Button</span>
+          </div>
+
+          <!-- Appearance: Fill, Stroke, Opacity, Corner Radius -->
+          <div class="p-gutter-md border-b border-border-subtle flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Fill</span>
+              <div class="flex items-center justify-between bg-canvas border border-border-subtle rounded-sm px-gutter-sm py-1">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-4 h-4 rounded-sm bg-figma-blue border border-border-subtle"></span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-canvas">#0D99FF</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">100%</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Stroke</span>
+              <div class="grid grid-cols-[1fr_64px] gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm bg-canvas border border-border-subtle rounded-sm px-gutter-sm py-1">
+                  <span class="w-4 h-4 rounded-sm bg-light-primary border border-border-subtle"></span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-canvas">#0061A5</span>
+                </div>
+                <div class="flex items-center justify-between bg-canvas border border-border-subtle rounded-sm px-gutter-sm py-1">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-canvas tabular-nums">1</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">px</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Opacity</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-canvas tabular-nums">100%</span>
+                </div>
+                <div class="h-6 bg-canvas border border-border-subtle rounded-sm px-gutter-sm flex items-center">
+                  <div class="w-full h-1 bg-light-surface-container-high rounded-full relative">
+                    <div class="w-full h-1 bg-figma-blue rounded-full"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-canvas border-2 border-figma-blue absolute right-0 top-1/2 -translate-y-1/2"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Corner radius</span>
+                <div class="h-6 bg-canvas border border-border-subtle rounded-sm px-gutter-sm flex items-center justify-between">
+                  <span class="material-symbols-outlined text-[13px] text-light-on-surface-variant" aria-hidden="true">rounded_corner</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-canvas tabular-nums">4</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Typography Controls -->
+          <div class="p-gutter-md border-b border-border-subtle flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Text</span>
+            <div class="bg-canvas border border-border-subtle rounded-sm px-gutter-sm py-1 flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-canvas">Inter</span>
+              <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <div class="bg-canvas border border-border-subtle rounded-sm px-gutter-sm py-1 flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Weight</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-canvas tabular-nums">600</span>
+              </div>
+              <div class="bg-canvas border border-border-subtle rounded-sm px-gutter-sm py-1 flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Size</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-canvas tabular-nums">14</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 bg-canvas border border-border-subtle rounded-sm p-0.5">
+              <button type="button" aria-label="Align left" class="py-1 rounded-sm text-light-on-surface-variant hover:bg-panel flex items-center justify-center">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">format_align_left</span>
+              </button>
+              <button type="button" aria-label="Align center" class="py-1 rounded-sm bg-light-primary-container text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">format_align_center</span>
+              </button>
+              <button type="button" aria-label="Align right" class="py-1 rounded-sm text-light-on-surface-variant hover:bg-panel flex items-center justify-center">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">format_align_right</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity Feed -->
+        <div class="p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-panel">Activity</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Live</span>
+          </div>
+          <ul class="flex flex-col gap-gutter-sm">
+            <li class="flex items-center gap-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-shape-blue shrink-0"></span>
+              <div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-panel">Hari moved Button</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Just now</span>
+              </div>
+            </li>
+            <li class="flex items-center gap-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-shape-purple shrink-0"></span>
+              <div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-panel">Roopa added a sticky note</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">2m ago</span>
+              </div>
+            </li>
+            <li class="flex items-center gap-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-shape-pink shrink-0"></span>
+              <div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-panel">Charishma edited Feed card</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">5m ago</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: faber
+    runtime: node
+    plan: starter
+    buildCommand: npm install --no-audit --no-fund && npm run build && node -e "require('fs').cpSync('dist','server/public',{recursive:true})"
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: GEMINI_API_KEY
+        sync: false

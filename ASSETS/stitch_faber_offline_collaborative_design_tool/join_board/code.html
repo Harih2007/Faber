@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faber — Join Board</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'figma-blue': '#0D99FF',
+        'topbar': '#1E1E1E',
+        'on-topbar': '#FFFFFF',
+        'panel': '#F5F5F5',
+        'on-panel': '#1E1E1E',
+        'canvas': '#FFFFFF',
+        'on-canvas': '#1E1E1E',
+        'border-subtle': '#E5E5E5',
+        'sync-green': '#14AE5C',
+        'shape-blue': '#0D99FF',
+        'shape-purple': '#9747FF',
+        'shape-pink': '#FF61A6',
+        'shape-orange': '#FF8A00',
+        'shape-green': '#14AE5C',
+        'sticky-yellow': '#FFF4B8',
+        'sticky-pink': '#FFD6E7',
+        'sticky-blue': '#D6EEFF',
+        'light-primary': '#0061A5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D2E4FF',
+        'light-on-primary-container': '#001C37',
+        'light-secondary': '#3F6087',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAF1FF',
+        'light-on-secondary-container': '#171C22',
+        'light-tertiary': '#934B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1E1E1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F5F5F5',
+        'light-surface-container': '#EFEFEF',
+        'light-surface-container-high': '#E5E5E5',
+        'light-on-surface': '#1E1E1E',
+        'light-on-surface-variant': '#5A5F66',
+        'light-outline': '#707884',
+        'light-outline-variant': '#E5E5E5',
+        'dark-primary': '#9FCAFF',
+        'dark-on-primary': '#003259',
+        'dark-primary-container': '#00497E',
+        'dark-on-primary-container': '#D2E4FF',
+        'dark-secondary': '#A7C9F5',
+        'dark-on-secondary': '#073256',
+        'dark-secondary-container': '#284B71',
+        'dark-on-secondary-container': '#D2E4FF',
+        'dark-tertiary': '#FFB783',
+        'dark-on-tertiary': '#4F2500',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#1E1E1E',
+        'dark-on-background': '#F5F5F5',
+        'dark-surface': '#1E1E1E',
+        'dark-surface-container-low': '#2C2C2C',
+        'dark-surface-container': '#383838',
+        'dark-surface-container-high': '#444444',
+        'dark-on-surface': '#F5F5F5',
+        'dark-on-surface-variant': '#B3B3B3',
+        'dark-outline': '#89919E',
+        'dark-outline-variant': '#383838',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '-0.05px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .canvas-dot-grid {
+      background-image: radial-gradient(#D5D8DE 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .card-shadow {
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-canvas canvas-dot-grid" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Slim Top Bar -->
+    <header class="h-12 bg-topbar text-on-topbar px-gutter-xl flex items-center justify-between border-b border-dark-outline-variant shrink-0">
+      <a href="../home-browser/HomeBrowser.html" class="flex items-center gap-gutter-sm hover:opacity-90 transition-opacity duration-state-change">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="9" height="9" rx="2" fill="#0D99FF"></rect>
+          <rect x="13" y="2" width="9" height="9" rx="4.5" fill="#9747FF"></rect>
+          <rect x="2" y="13" width="9" height="9" rx="4.5" fill="#14AE5C"></rect>
+          <rect x="13" y="13" width="9" height="9" rx="2" fill="#FF8A00"></rect>
+        </svg>
+        <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-topbar tracking-tight">Faber</span>
+      </a>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Local &amp; Peer-to-Peer</span>
+    </header>
+
+    <!-- Centred Join Card -->
+    <main class="flex-1 flex items-center justify-center p-gutter-xl">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-sm rounded bg-canvas border border-border-subtle card-shadow p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-canvas">Join board</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mobile App Design · No account required</p>
+        </header>
+
+        <form action="../main-editor/MainEditor.html" class="flex flex-col gap-gutter-lg">
+          <!-- Name Input -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-canvas">Display name</span>
+            <input type="text" placeholder="e.g. Hari" value="Hari" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-canvas text-on-canvas border border-border-subtle font-body text-body-md placeholder:text-light-on-surface-variant focus:outline-none focus:border-figma-blue focus:ring-1 focus:ring-figma-blue">
+          </label>
+
+          <!-- Colour Picker Row -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-canvas">Cursor colour</span>
+            <div class="flex items-center gap-gutter-md" role="radiogroup" aria-label="Select cursor colour">
+              <button type="button" aria-label="Blue" aria-checked="true" class="w-7 h-7 rounded-full bg-shape-blue ring-2 ring-offset-2 ring-figma-blue"></button>
+              <button type="button" aria-label="Purple" aria-checked="false" class="w-7 h-7 rounded-full bg-shape-purple hover:scale-105 transition-transform duration-state-change"></button>
+              <button type="button" aria-label="Pink" aria-checked="false" class="w-7 h-7 rounded-full bg-shape-pink hover:scale-105 transition-transform duration-state-change"></button>
+              <button type="button" aria-label="Orange" aria-checked="false" class="w-7 h-7 rounded-full bg-shape-orange hover:scale-105 transition-transform duration-state-change"></button>
+              <button type="button" aria-label="Green" aria-checked="false" class="w-7 h-7 rounded-full bg-shape-green hover:scale-105 transition-transform duration-state-change"></button>
+            </div>
+          </div>
+
+          <!-- Join Button -->
+          <a href="../main-editor/MainEditor.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+            <span data-design-text-token="label-md">Join</span>
+          </a>
+        </form>
+      </article>
+    </main>
+
+  </div>
+
+
+</body></html>
