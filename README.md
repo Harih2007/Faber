@@ -1,17 +1,43 @@
-# Faber
+# Faber — WEB-03: Zero-Lag Multiplayer Creative Studio
 
-Faber is an offline-first, real-time collaborative creative studio built for the Clash of Commits hackathon problem **WEB-03: “Zero-Lag Multiplayer Creative Studio.”** It focuses on an immediately usable design board: a seeded mobile app concept, direct canvas editing, local persistence, and shared live presence.
+Faber addresses WEB-03 by keeping a collaborative design canvas responsive and usable while teams work together online or offline. The deployed judging app is [faber-hzp9.onrender.com](https://faber-hzp9.onrender.com/).
+
+## WEB-03 feature checklist
+
+- [x] Real-time collaborative canvas with Yjs, WebSocket sync, and live cursors.
+- [x] Offline-first editing persisted in IndexedDB, with an Offline/Online toggle and merge on reconnect.
+- [x] Concurrent text merging through Y.Text and a visible notice when concurrent position edits conflict.
+- [x] Per-user undo/redo using Yjs `trackedOrigins: ['local']`.
+- [x] Frames, rectangles, ellipses, lines, text, sticky notes, image layers, and reorderable/hideable/lockable layers.
+- [x] PNG export, shareable board links, and an AI design review panel.
+- [x] Client-side image upload compression: longest edge at most 800 px, JPEG quality 0.7, input maximum 5 MB, output maximum 300 KB.
+
+## Five-minute demo
+
+1. **0:00–0:30 — Open the demo board.** Visit the deployed URL and choose the **Mobile App Design** demo board from the home screen.
+2. **0:30–1:15 — Build and edit.** Add a frame, rectangle, text, and sticky note. Select a layer, edit its text, and move it with the mouse or arrow keys.
+3. **1:15–2:00 — Show collaboration.** Open the same board in a second browser. Move the pointer and edit a shape; show the remote cursor and live update.
+4. **2:00–3:15 — Show offline merge.** Toggle both tabs offline. Edit the same sticky note and move the same frame differently in each tab. Reconnect and show merged text plus the position conflict notice.
+5. **3:15–4:00 — Show per-user undo.** In one tab, undo its latest local edit and show the other person's change remains.
+6. **4:00–4:35 — Add an image.** Click **Image**, choose a PNG or photo, and show it in the canvas and Layers panel.
+7. **4:35–5:00 — Finish the handoff.** Export PNG, copy the board link with **Share**, and open **Review design** to show the board assessment.
 
 ## Run locally
 
-Requires Node.js 22 or newer.
+Node.js 22 or newer is recommended. Dependencies are already described in `package.json` and `package-lock.json`.
 
 ```sh
-npm install
 npm run dev
 ```
 
-Open the Vite URL in a browser. The editor works without a server or AI key. For same-server WebSocket collaboration and AI routes, build and start the Node service:
+To run the offline-safe unit tests and production build:
+
+```sh
+npm test
+npm run build
+```
+
+The tests use Node's built-in test runner so they run without fetching packages. For server-backed WebSocket collaboration and AI routes, build and start the Node service:
 
 ```sh
 npm run build
@@ -19,25 +45,15 @@ mkdir -p server/public && cp -r dist/* server/public/
 npm start
 ```
 
-Set `GEMINI_API_KEY` in the server environment to enable the Gemini 2.5 Flash endpoints. The key is read only by the server and must never be placed in a `VITE_*` variable.
+Set `GEMINI_API_KEY` as a server-side secret to enable the Gemini design review endpoints. Never put this key in a `VITE_*` variable.
 
-## How it works
+## Architecture notes
 
-- A single Canvas 2D surface renders shapes with requestAnimationFrame, device pixel ratio capped at 2, and viewport culling. The canvas supports selection, dragging, drawing rectangles, ellipses, lines, frames, sticky notes and text; Ctrl/Command + wheel zooms around the pointer, and Space + drag pans.
-- The board seeds four editable phone frames (Home, Login, Feed, Profile) and two feedback notes. Layers and the properties inspector edit the shared shape model. Export PNG downloads a board image.
-- Shapes are stored as one nested `Y.Map` per shape, with an ordered `Y.Array` for z-order. IndexedDB persistence is initialized before the WebSocket provider; the board seeds after a provider sync or after an offline fallback delay. Awareness carries cursors, and each browser has its own Yjs undo manager.
-- The server uses one Express/HTTP process for static files, `/health`, `/api/ai/*`, and the Yjs WebSocket endpoint. The Gemini endpoints accept structured shape data rather than board pixels. They are disabled with HTTP 503 when `GEMINI_API_KEY` is absent.
+- Canvas 2D rendering uses requestAnimationFrame, device pixel ratio capped at 2, and viewport culling.
+- Shapes are stored as nested Y.Maps with a Y.Array for z-order. IndexedDB provides local persistence; the WebSocket provider synchronizes a room and shares cursor awareness.
+- Yjs undo tracks local transactions separately from remote changes. Concurrent text is stored in Y.Text; offline frame position conflicts are surfaced in the editor.
+- The Render service hosts the app and WebSocket endpoint. Board data is persisted client-side in IndexedDB; the server's Yjs rooms are in memory, so the service is configured as a single instance.
 
-## Deploy
+## Security and privacy
 
-The Dockerfile builds the Vite app and copies it into the Node server image. For Google Cloud Run:
-
-```sh
-gcloud run deploy faber --source . --region us-central1 --allow-unauthenticated --port 8080 --timeout 3600 --session-affinity --max-instances 1 --concurrency 1000 --set-secrets GEMINI_API_KEY=gemini-api-key:latest
-```
-
-The repository also includes `render.yaml` as a Render fallback. Set `GEMINI_API_KEY` as a secret in the chosen hosting service.
-
-## Current scope and limitations
-
-This implementation is the P0 editor foundation. The text tool creates canvas text, but DOM-based inline editing, robust resize/rotate handles, nested frame clipping and moving frame children together, and compressed image upload remain to be completed. The initial collaboration path supports shared shapes and cursor presence; verify sync with two clients on the actual hosting environment before relying on it for a live demo. The server keeps Yjs rooms in memory, so deploy with a single instance; IndexedDB is the client-side recovery path. There is no authentication or server-side durable database. The AI endpoints are optional and require an operator-provided Gemini key.
+The app does not require an account. Board data is stored in the browser and synchronized through the configured WebSocket service. AI review is optional and sends structured shape properties, not canvas screenshots, to the server endpoint. The Gemini key remains server-side.
