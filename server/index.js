@@ -7,17 +7,19 @@ import {existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {timingSafeEqual} from 'node:crypto';
 import {GoogleGenAI,Type} from '@google/genai';
-import {cleanShapes,clamp,safeColor} from './shapeValidation.js';
+import {cleanShapes,clamp} from './shapeValidation.js';
+import {createRateLimiter} from './rateLimit.js';
 const require=createRequire(import.meta.url);
 const {setupWSConnection}=require('y-websocket/bin/utils');
 const __dirname=path.dirname(fileURLToPath(import.meta.url));
 const app=express();const server=createServer(app);const wss=new WebSocketServer({noServer:true});
 const publicDir=existsSync(path.join(__dirname,'public'))?path.join(__dirname,'public'):path.resolve(__dirname,'../dist');
-app.disable('x-powered-by');app.set('trust proxy',1);app.use((_req,res,next)=>{res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','DENY');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' ws: wss: https://generativelanguage.googleapis.com");next();});app.use(express.json({limit:'1mb'}));
+app.disable('x-powered-by');app.set('trust proxy',1);app.use((_req,res,next)=>{res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','DENY');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' ws: wss: https://generativelanguage.googleapis.com");next();});app.use(express.json({limit:'1mb'}));
 const roomToken=process.env.FABER_ROOM_TOKEN||'';
-const defaultRoom='mobile-app-design',providerDocName='mobile-app-design';
+const providerDocName='mobile-app-design';
 app.get('/health',(_req,res)=>res.json({ok:true,service:'faber'}));
-const buckets=new Map();app.use('/api/ai', (req,res,next)=>{const now=Date.now(),ip=req.ip;let b=buckets.get(ip);if(!b||now-b.start>60000)b={start:now,count:0};b.count++;buckets.set(ip,b);if(b.count>10)return res.status(429).json({error:'Rate limit exceeded. Try again in a minute.'});next();});
+// One fixed-window limiter covers every API route.
+app.use('/api',createRateLimiter({limit:10,windowMs:60_000}));
 const rate=(n)=>({type:Type.NUMBER,minimum:0,maximum:10,description:`Score from 0 to ${n}.`});
 const ai=new GoogleGenAI({apiKey:process.env.GEMINI_API_KEY||'missing-key'});
 async function generate(prompt,schema){if(!process.env.GEMINI_API_KEY){const err=new Error('AI needs a server key — board still works offline');err.status=503;throw err;}const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);try{const result=await ai.models.generateContent({model:'gemini-2.5-flash',contents:prompt,config:{responseMimeType:'application/json',responseJsonSchema:schema,abortSignal:controller.signal}});return JSON.parse(result.text);}finally{clearTimeout(timer);}}
@@ -31,6 +33,6 @@ app.use((req,res,next)=>{if(roomToken&&req.method==='GET'&&req.path==='/'&&req.a
 app.use(express.static(publicDir));
 app.get('/{*path}',(req,res)=>res.sendFile(path.join(publicDir,'index.html')));
 const equalSecret=(value,secret)=>{const a=Buffer.from(value),b=Buffer.from(secret);return a.length===b.length&&timingSafeEqual(a,b);};
-server.on('upgrade',(req,socket,head)=>{const parts=new URL(req.url,'http://localhost').pathname.split('/').filter(Boolean);let cookies={};for(const value of (req.headers.cookie||'').split(';')){const i=value.indexOf('=');if(i<0)continue;let parsed=value.slice(i+1).trim();try{parsed=decodeURIComponent(parsed);}catch{}cookies[value.slice(0,i).trim()]=parsed;}const validRoom=id=>/^[A-Za-z0-9_-]{1,100}$/.test(id);const cookieAuth=parts.length===3&&parts[0]==='ws'&&validRoom(parts[1])&&parts[2]===providerDocName&&equalSecret(cookies.faber_room||'',roomToken);const legacyAuth=parts.length===3&&parts[0]==='ws'&&parts[2]===providerDocName&&equalSecret(parts[1],roomToken);if(!roomToken||(!cookieAuth&&!legacyAuth)){socket.write('HTTP/1.1 403 Forbidden\r\n\r\n');socket.destroy();return;}req.faberRoom=legacyAuth?defaultRoom:parts[1];wss.handleUpgrade(req,socket,head,ws=>wss.emit('connection',ws,req));});
-wss.on('connection',(ws,req)=>setupWSConnection(ws,req,{docName:req.faberRoom||defaultRoom}));
+server.on('upgrade',(req,socket,head)=>{const parts=new URL(req.url,'http://localhost').pathname.split('/').filter(Boolean);let cookies={};for(const value of (req.headers.cookie||'').split(';')){const i=value.indexOf('=');if(i<0)continue;let parsed=value.slice(i+1).trim();try{parsed=decodeURIComponent(parsed);}catch{}cookies[value.slice(0,i).trim()]=parsed;}const validRoom=id=>/^[A-Za-z0-9_-]{1,100}$/.test(id);const cookieAuth=parts.length===3&&parts[0]==='ws'&&validRoom(parts[1])&&parts[2]===providerDocName&&equalSecret(cookies.faber_room||'',roomToken);if(!roomToken||!cookieAuth){socket.write('HTTP/1.1 403 Forbidden\r\n\r\n');socket.destroy();return;}req.faberRoom=parts[1];wss.handleUpgrade(req,socket,head,ws=>wss.emit('connection',ws,req));});
+wss.on('connection',(ws,req)=>setupWSConnection(ws,req,{docName:req.faberRoom}));
 const port=Number(process.env.PORT)||8080;server.listen(port,'0.0.0.0',()=>console.log(`Faber listening on ${port}`));
